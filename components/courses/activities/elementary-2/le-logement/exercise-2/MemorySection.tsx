@@ -54,7 +54,7 @@ export default function MemorySection() {
       {({ onComplete }) => (
         <ExerciseSection width="full">
           <ClickAndListen
-            cefrLevel="A2.1"
+            cefrLevel="A2.2"
             level="elementary-2"
             exerciseNumber={2}
             category="FIXATION LEXICALE"

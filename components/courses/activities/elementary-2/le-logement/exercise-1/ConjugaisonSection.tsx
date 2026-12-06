@@ -42,7 +42,7 @@ export default function ConjugaisonSection() {
                 level="elementary-2"
                 imageSrc="/images/courses/elementary2/le-logement/nouveau-logement.png"
                 imageAlt="Illustration du nouveau logement"
-                cefrLevel="A2.1"
+                cefrLevel="A2.2"
                 title={episode1Data.title}
                 category="EXERCICE ÉCRIT"
                 description="Complète le texte avec les verbes au bon temps et à la bonne personne. Astuce : regarde les indices dans la phrase (temps, contexte, sujet) pour choisir la bonne conjugaison."

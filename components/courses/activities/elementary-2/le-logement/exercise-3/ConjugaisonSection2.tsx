@@ -37,7 +37,7 @@ export default function ConjugaisonSection2() {
               level="elementary-2"
               imageSrc="/images/le-demenagement.png"
               imageAlt="Illustration de l'appartement"
-              cefrLevel="A2.1"
+              cefrLevel="A2.2"
               title={episodeAppartementData.title}
               category="EXERCICE ÉCRIT"
               description="Écoute le texte et complète avec les mots manquants. Astuce : regarde les indices dans la phrase (temps, contexte, sujet) pour choisir la bonne conjugaison."

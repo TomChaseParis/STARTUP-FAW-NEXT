@@ -1,9 +1,11 @@
+
 "use client";
 
 type Choice = {
   id: string;
   label: string;
   isCorrect: boolean;
+  boldText?: string;
 };
 
 type Props = {
@@ -50,6 +52,12 @@ export default function AnswerChoices({
           showFeedback &&
           isSelected &&
           !!teacherFeedbackImage;
+
+        const boldStart = choice.boldText
+          ? choice.label.indexOf(choice.boldText)
+          : -1;
+
+        const hasBoldText = boldStart !== -1 && !!choice.boldText;
 
         return (
           <div
@@ -152,7 +160,19 @@ export default function AnswerChoices({
                 {letter}
               </span>
 
-              {choice.label}
+              {hasBoldText ? (
+                <>
+                  {choice.label.slice(0, boldStart)}
+                  <strong className="font-bold">
+                    {choice.boldText}
+                  </strong>
+                  {choice.label.slice(
+                    boldStart + choice.boldText.length
+                  )}
+                </>
+              ) : (
+                choice.label
+              )}
 
               {multipleChoice && isSelected && (
                 <span className="float-right font-bold text-amber-600">

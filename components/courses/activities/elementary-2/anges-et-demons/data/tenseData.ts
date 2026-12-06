@@ -1,6 +1,26 @@
-import { ClassificationData } from "@/components/courses/types/classificationTypes";
 
-export const tenseData: ClassificationData = {
+export type TenseCategory = {
+  id: string;
+  title: string;
+  emoji?: string;
+  color: "green" | "red" | "blue" | "amber";
+};
+
+export type TenseItem = {
+  id: number;
+  text: string;
+  audio?: string;
+  categoryId: string;
+};
+
+export type TenseData = {
+  title: string;
+  instruction: string;
+  categories: TenseCategory[];
+  items: TenseItem[];
+};
+
+export const tenseData: TenseData = {
   title: "Passé, présent ou futur ?",
 
   instruction:
@@ -13,14 +33,12 @@ export const tenseData: ClassificationData = {
       emoji: "⏪",
       color: "blue",
     },
-
     {
       id: "present",
       title: "Présent",
       emoji: "📍",
       color: "green",
     },
-
     {
       id: "future",
       title: "Futur",
@@ -37,7 +55,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-1.mp3",
       categoryId: "future",
     },
-
     {
       id: 2,
       text: "Je vais acheter un cadeau à ma grand-mère.",
@@ -45,7 +62,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-2.mp3",
       categoryId: "future",
     },
-
     {
       id: 3,
       text: "Une fois, j'ai volé des vêtements dans une boutique.",
@@ -53,7 +69,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-3.mp3",
       categoryId: "past",
     },
-
     {
       id: 4,
       text: "Hier, j'ai donné 20 € à un mendiant dans la rue.",
@@ -61,7 +76,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-4.mp3",
       categoryId: "past",
     },
-
     {
       id: 5,
       text: "Tous les dimanches matin, je vais à l'église.",
@@ -69,7 +83,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-5.mp3",
       categoryId: "present",
     },
-
     {
       id: 6,
       text: "Je dis toujours « bonjour » à mes voisins quand je les croise dans mon immeuble.",
@@ -77,7 +90,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-6.mp3",
       categoryId: "present",
     },
-
     {
       id: 7,
       text: "Quand je vais au restaurant, je pars sans payer l'addition.",
@@ -85,7 +97,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-7.mp3",
       categoryId: "present",
     },
-
     {
       id: 8,
       text: "L'année dernière, j'ai adopté un chien abandonné.",
@@ -93,7 +104,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-8.mp3",
       categoryId: "past",
     },
-
     {
       id: 9,
       text: "Après-demain, je vais attaquer une banque.",
@@ -101,7 +111,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-9.mp3",
       categoryId: "future",
     },
-
     {
       id: 10,
       text: "Chez moi, je ne fais jamais la vaisselle.",
@@ -109,7 +118,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-10.mp3",
       categoryId: "present",
     },
-
     {
       id: 11,
       text: "Ça fait trois mois que je ne me suis pas douché.",
@@ -117,7 +125,6 @@ export const tenseData: ClassificationData = {
         "/audios/courses/elementary2/activity5/exercise-3/tense/q-11.mp3",
       categoryId: "past",
     },
-
     {
       id: 12,
       text: "Cette nuit, je vais réveiller tout l'immeuble en mettant la musique à fond.",

@@ -8,7 +8,15 @@ export const elementary2Activity5: ActivityDefinition = {
   exercises: [
     {
       id: "exercise-1",
-      title: "Exercice 1",
+      title: "",
+    },
+    {
+      id: "exercise-2",
+      title: "",
+    },
+    {
+      id: "exercise-3",
+      title: "",
     },
   ],
 };

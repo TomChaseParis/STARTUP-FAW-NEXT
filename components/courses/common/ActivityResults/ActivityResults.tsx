@@ -21,6 +21,7 @@ import TeacherFeedbackIntermediate2 from "@/components/activity/results/intermed
 import AnswerHistory from "./AnswerHistory";
 import ResultCard from "./ResultCard";
 import ScoreBadge from "./ScoreBadge";
+import ConjugationTableCorrection from "@/components/activity/results/ConjugationTableCorrection";
 
 import SemanticCoherenceResults, {
   SemanticCoherenceCategory,
@@ -246,6 +247,199 @@ function InlineTextCorrection({
 }
 
 /* ========================================================= */
+/* CORRECTION DE L'EXERCICE « ANGE OU DÉMON ? »               */
+/* ========================================================= */
+
+type ClassificationResultGroup = {
+  id: number;
+  question: string;
+  angelDemon?: ExerciseHistoryItem;
+  tense?: ExerciseHistoryItem;
+};
+
+function buildClassificationGroups(
+  history: ExerciseHistoryItem[],
+): ClassificationResultGroup[] {
+  const groups = new Map<number, ClassificationResultGroup>();
+
+  history.forEach((item) => {
+    const match = item.question.match(
+      /^\[CLASSIFICATION:(\d+):(ANGE|TEMPS)\]\s*/,
+    );
+
+    if (!match) return;
+
+    const id = Number(match[1]);
+    const type = match[2];
+
+    const question = item.question
+      .replace(/^\[CLASSIFICATION:\d+:(?:ANGE|TEMPS)\]\s*/, "")
+      .replace(/ — (?:Ange ou démon \?|Passé, présent ou futur \?)$/, "");
+
+    const group = groups.get(id) ?? {
+      id,
+      question,
+    };
+
+    if (type === "ANGE") {
+      group.angelDemon = item;
+    } else {
+      group.tense = item;
+    }
+
+    groups.set(id, group);
+  });
+
+  return Array.from(groups.values()).sort((a, b) => a.id - b.id);
+}
+
+function ClassificationAnswerLine({
+  title,
+  answer,
+}: {
+  title: string;
+  answer?: ExerciseHistoryItem;
+}) {
+  if (!answer) return null;
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-bold text-slate-700">
+          {title}
+        </p>
+
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-bold ${
+            answer.isCorrect
+              ? "bg-emerald-100 text-emerald-700"
+              : "bg-red-100 text-red-700"
+          }`}
+        >
+          {answer.isCorrect ? "Correct" : "Incorrect"}
+        </span>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Ta réponse
+          </p>
+
+          <div
+            className={`rounded-xl p-3 text-sm font-semibold ${
+              answer.isCorrect
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-red-100 text-red-800"
+            }`}
+          >
+            {answer.selectedAnswer || "Aucune réponse"}
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Bonne réponse
+          </p>
+
+          <div className="rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
+            {answer.correctAnswer}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ClassificationResults({
+  groups,
+}: {
+  groups: ClassificationResultGroup[];
+}) {
+  return (
+    <div className="space-y-5">
+      {groups.map((group) => {
+        const answers = [
+          group.angelDemon,
+          group.tense,
+        ].filter(
+          (answer): answer is ExerciseHistoryItem => Boolean(answer),
+        );
+
+        const correctCount = answers.filter(
+          (answer) => answer.isCorrect,
+        ).length;
+
+        const allCorrect =
+          answers.length > 0 && correctCount === answers.length;
+
+        return (
+          <article
+            key={group.id}
+            className={`overflow-hidden rounded-2xl border ${
+              allCorrect
+                ? "border-emerald-200 bg-emerald-50/60"
+                : "border-amber-200 bg-amber-50/40"
+            }`}
+          >
+            <header className="flex items-center justify-between gap-3 border-b border-slate-200/70 bg-white/80 p-4 sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="text-2xl" aria-hidden="true">
+                  {allCorrect ? "✅" : "📝"}
+                </span>
+
+                <div>
+                  <h4 className="font-bold text-slate-900">
+                    Question {group.id}
+                  </h4>
+
+                  <p className="text-sm text-slate-600">
+                    {correctCount} bonne{correctCount > 1 ? "s" : ""} réponse
+                    {correctCount > 1 ? "s" : ""} sur {answers.length}
+                  </p>
+                </div>
+              </div>
+
+              <span
+                className={`rounded-full px-3 py-1 text-xs font-bold ${
+                  allCorrect
+                    ? "bg-emerald-100 text-emerald-700"
+                    : "bg-amber-100 text-amber-800"
+                }`}
+              >
+                {allCorrect ? "Réussi" : "À revoir"}
+              </span>
+            </header>
+
+            <div className="space-y-4 p-4 sm:p-5">
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Phrase
+                </p>
+
+                <p className="rounded-xl bg-white p-4 text-base leading-relaxed text-slate-800">
+                  {group.question}
+                </p>
+              </div>
+
+              <ClassificationAnswerLine
+                title="🪽 Ange ou démon ?"
+                answer={group.angelDemon}
+              />
+
+              <ClassificationAnswerLine
+                title="🕰️ Passé, présent ou futur ?"
+                answer={group.tense}
+              />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ========================================================= */
 /* COMPOSANT PRINCIPAL                                       */
 /* ========================================================= */
 
@@ -313,8 +507,19 @@ export default function ActivityResults({
     (item) => item.question.startsWith("[[INLINE_TEXT]]"),
   );
 
+  const isConjugationTableExercise = result.session.history.some(
+    (item) => item.question.startsWith("[[CONJUGATION_TABLE]]"),
+  );
+
   const hasSemanticCoherenceResults =
     Boolean(semanticCoherenceCategories?.length);
+
+  const classificationGroups = buildClassificationGroups(
+    result.session.history,
+  );
+
+  const isClassificationExercise =
+    classificationGroups.length > 0;
 
   /* ========================================================= */
   /* SÉLECTION DU PROFESSEUR                                   */
@@ -466,7 +671,9 @@ export default function ActivityResults({
       {(detailedReport ||
         isDialogueExercise ||
         isInlineTextExercise ||
-        hasSemanticCoherenceResults) && (
+        isConjugationTableExercise ||
+        hasSemanticCoherenceResults ||
+        isClassificationExercise) && (
         <div
           className="
             mt-8
@@ -561,6 +768,32 @@ export default function ActivityResults({
                 </div>
               )}
 
+              {/* CORRECTION DE L'EXERCICE ANGE OU DÉMON */}
+
+              {isClassificationExercise && (
+                <div>
+                  <div className="mb-5 border-b border-slate-200 pb-4">
+                    <h4 className="text-lg font-extrabold text-[#102744]">
+                      Correction de l&apos;exercice « Ange ou démon ? »
+                    </h4>
+
+                    <p className="mt-1 text-sm leading-relaxed text-slate-500">
+                      Chaque phrase regroupe tes deux classifications et leurs corrections.
+                    </p>
+                  </div>
+
+                  <ClassificationResults groups={classificationGroups} />
+                </div>
+              )}
+
+              {/* CORRECTION DU TABLEAU DE CONJUGAISON */}
+
+              {isConjugationTableExercise && (
+                <ConjugationTableCorrection
+                  history={result.session.history}
+                />
+              )}
+
               {/* CORRECTION DU GLISSER-DÉPOSER */}
 
               {hasSemanticCoherenceResults && (
@@ -639,7 +872,9 @@ export default function ActivityResults({
       {!detailedReport &&
         !isDialogueExercise &&
         !isInlineTextExercise &&
+        !isConjugationTableExercise &&
         !hasSemanticCoherenceResults &&
+        !isClassificationExercise &&
         showAnswerHistory && (
           <AnswerHistory history={result.session.history} />
         )}

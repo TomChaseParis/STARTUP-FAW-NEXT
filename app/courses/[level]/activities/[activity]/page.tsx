@@ -140,7 +140,7 @@ const activityMap: Record<string, ActivityComponent> = {
   "elementary-2/activity5": dynamic(
     () =>
       import(
-        "@/components/courses/activities/elementary-2/activity5/Activity"
+        "@/components/courses/activities/elementary-2/anges-et-demons/Activity"
       ),
     { ssr: false },
   ),
@@ -176,7 +176,7 @@ const activityMap: Record<string, ActivityComponent> = {
   "elementary-2/anges-et-demons": dynamic(
     () =>
       import(
-        "@/components/courses/activities/elementary-2/activity5/Activity"
+        "@/components/courses/activities/elementary-2/anges-et-demons/Activity"
       ),
     { ssr: false },
   ),

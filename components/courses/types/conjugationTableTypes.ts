@@ -16,6 +16,7 @@ export type TransformationColumn = {
 
 export type TransformationRow = {
   id: number;
+  verbs: string[];
   image: string;
   columns: [
     TransformationColumn,

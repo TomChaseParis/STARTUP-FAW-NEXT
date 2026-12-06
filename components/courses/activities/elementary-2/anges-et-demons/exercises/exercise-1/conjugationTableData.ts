@@ -9,6 +9,7 @@ export const conjugationTableData: TransformationTableData = {
   rows: [
     {
       id: 1,
+      verbs: ['AIDER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-1.png",
@@ -20,16 +21,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "J'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " ",
+              value: "J'ai ",
             },
             {
               type: "input",
@@ -78,6 +70,7 @@ export const conjugationTableData: TransformationTableData = {
 
     {
       id: 2,
+      verbs: ['RANGER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-2.png",
@@ -89,16 +82,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "J'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " ",
+              value: "J'ai ",
             },
             {
               type: "input",
@@ -146,6 +130,7 @@ export const conjugationTableData: TransformationTableData = {
     },
     {
       id: 3,
+      verbs: ['REGARDER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-3.png",
@@ -157,16 +142,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "Je n'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " pas ",
+              value: "Je n'ai pas ",
             },
             {
               type: "input",
@@ -215,6 +191,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 4,
+      verbs: ['DONNER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-4.png",
@@ -275,6 +252,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 5,
+      verbs: ['SE LEVER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-5.png",
@@ -334,6 +312,7 @@ export const conjugationTableData: TransformationTableData = {
     },
     {
       id: 6,
+      verbs: ['RÉVEILLER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-6.png",
@@ -345,16 +324,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "Je n'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " pas ",
+              value: "Je n'ai pas ",
             },
             {
               type: "input",
@@ -403,6 +373,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 7,
+      verbs: ['APPRENDRE'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-7.png",
@@ -414,16 +385,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "J'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " ",
+              value: "J'ai ",
             },
             {
               type: "input",
@@ -472,6 +434,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 8,
+      verbs: ['SE LAVER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-8.png",
@@ -532,6 +495,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 9,
+      verbs: ['ALLER', 'CHERCHER'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-9.png",
@@ -610,6 +574,7 @@ export const conjugationTableData: TransformationTableData = {
     
     {
       id: 10,
+      verbs: ['METTRE'],
     
       image:
         "/images/courses/elementary2/activity5/exercice1/q-10.png",
@@ -621,16 +586,7 @@ export const conjugationTableData: TransformationTableData = {
           parts: [
             {
               type: "text",
-              value: "J'",
-            },
-            {
-              type: "input",
-              answer: "ai",
-              width: 40,
-            },
-            {
-              type: "text",
-              value: " ",
+              value: "J'ai ",
             },
             {
               type: "input",
