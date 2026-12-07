@@ -13,7 +13,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 1,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-1.png",
 
@@ -50,7 +50,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 2,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-2.png",
 
@@ -86,7 +86,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 3,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-3.png",
 
@@ -122,7 +122,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 4,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-4.png",
 
@@ -157,7 +157,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 5,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-5.png",
 
@@ -194,7 +194,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 6,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-6.png",
 
@@ -228,7 +228,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 7,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-7.png",
 
@@ -240,8 +240,8 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
     choices: [
       {
         id: "s",
-        label: "Demain, il monte sur le toit de l'école.",
-        boldText: "Demain",
+        label: "Une fois, il va voler la carte bancaire de son père.",
+        boldText: "Une fois",
         isCorrect: false,
       },
       {
@@ -262,7 +262,7 @@ export const monsterQuizQuestions: MonsterQuizQuestion[] = [
   {
     id: 8,
 
-    question: "Quelle phrase correspond à cette image ?",
+    question: "Quelle est la phrase correcte ?",
 
     image: "/images/courses/elementary2/activity5/exercice2/q-8.png",
 
